@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets and local env files
+.env
+.env.*
+!.env.example
+
+# Databases
+db.sqlite3
+*.sqlite3
+pg_data/
+
+# Django collected static / uploads
+staticfiles/
+media/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

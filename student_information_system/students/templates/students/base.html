@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sms-green: #294b36;
+            --sms-green-dark: #1d3828;
+            --sms-green-soft: #e9eee5;
+            --sms-parchment: #f5f3eb;
+            --sms-paper: #fffefa;
+            --sms-border: #d9ded2;
+            --sms-gold: #b69a5a;
+        }
+
+        body {
+            background-color: var(--sms-parchment);
+            color: #29352b;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.55;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .navbar-brand {
+            font-family: inherit;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .navbar-sms {
+            background-color: var(--sms-green);
+            border-bottom: 3px solid var(--sms-gold);
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .navbar-sms .navbar-brand,
+        .navbar-sms .nav-link {
+            color: #ffffff;
+        }
+
+        .navbar-sms .navbar-brand {
+            color: #ffffff !important;
+            font-size: 1.2rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .navbar-sms .navbar-brand i {
+            color: #d4bd80;
+        }
+
+        .navbar-sms .nav-link:hover,
+        .navbar-sms .nav-link.active {
+            color: #ffffff;
+        }
+
+        .navbar-sms .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: 0.35rem;
+        }
+
+        .navbar-sms .navbar-toggler {
+            border-color: rgba(244, 241, 231, 0.5);
+        }
+
+        .navbar-sms .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        .page-card {
+            border: 1px solid var(--sms-border);
+            border-radius: 0.65rem;
+            background-color: var(--sms-paper);
+            box-shadow: 0 5px 18px rgba(41, 58, 43, 0.06);
+        }
+
+        .btn-success {
+            --bs-btn-bg: var(--sms-green);
+            --bs-btn-border-color: var(--sms-green);
+            --bs-btn-hover-bg: var(--sms-green-dark);
+            --bs-btn-hover-border-color: var(--sms-green-dark);
+            --bs-btn-active-bg: var(--sms-green-dark);
+            --bs-btn-active-border-color: var(--sms-green-dark);
+            --bs-btn-disabled-bg: var(--sms-green);
+            --bs-btn-disabled-border-color: var(--sms-green);
+        }
+
+        .btn-outline-secondary {
+            --bs-btn-color: #586458;
+            --bs-btn-border-color: #aeb8a9;
+            --bs-btn-hover-bg: #586458;
+            --bs-btn-hover-border-color: #586458;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #cbd2c6;
+            background-color: #fffefa;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #728b70;
+            box-shadow: 0 0 0 0.2rem rgba(41, 75, 54, 0.14);
+        }
+
+        .table-success {
+            --bs-table-color: #314437;
+            --bs-table-bg: var(--sms-green-soft);
+            --bs-table-border-color: var(--sms-border);
+        }
+
+        .table > :not(caption) > * > * {
+            padding: 0.85rem 0.75rem;
+        }
+
+        .table-hover > tbody > tr:hover > * {
+            --bs-table-bg-state: #f5f6ef;
+        }
+
+        .table thead th {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .table .btn-sm {
+            padding: 0.2rem 0.45rem;
+            font-size: 0.76rem;
+        }
+
+        .actions-cell .action-icon {
+            display: inline-flex;
+            width: 2rem;
+            height: 2rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .actions-cell {
+            min-width: 150px;
+        }
+
+        .footer-sms {
+            background-color: #eeece3;
+            border-top: 1px solid var(--sms-border);
+        }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: #687568;
+        }
+
+        a:not(.btn):not(.nav-link) {
+            color: var(--sms-green);
+        }
+
+        a:not(.btn):not(.nav-link):hover {
+            color: var(--sms-green-dark);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-sms .nav-link {
+                margin-top: 0.2rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar-sms .navbar-brand {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-sms shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'student_list' %}">
+                <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
+                Student Management System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'student' in request.resolver_match.url_name %}active{% endif %}"
+                           href="{% url 'student_list' %}">Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'teacher' in request.resolver_match.url_name %}active{% endif %}"
+                           href="{% url 'teacher_list' %}">Teachers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                           href="{% url 'about' %}">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-4 flex-grow-1">
+        <div class="container">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer-sms py-3 mt-auto">
+        <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small text-muted">
+            <span>&copy; {% now "Y" %} Student Management System</span>
+            <span>ELEC4 &middot; Django + PostgreSQL</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

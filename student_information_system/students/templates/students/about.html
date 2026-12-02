@@ -1,0 +1,32 @@
+{% extends 'students/base.html' %}
+
+{% block title %}About | Student Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card page-card">
+            <div class="card-body p-4 p-md-5">
+                <h1 class="h3 mb-3">About This Application</h1>
+                <p>
+                    This Student Management System is the Module 8 project for
+                    <strong>ELEC4 &ndash; Special Topics on Web and Mobile 2</strong>.
+                    It is a database-driven CRUD application built with Django and
+                    PostgreSQL.
+                </p>
+
+                <h2 class="h5 mt-4">What it demonstrates</h2>
+                <ul class="mb-0">
+                    <li>Django models and database migrations</li>
+                    <li>Create, Read, Update, and Delete operations for students and teachers</li>
+                    <li>ModelForms with server-side validation</li>
+                    <li>CSRF protection on every POST form</li>
+                    <li>Bootstrap 5 interface through Django Crispy Forms</li>
+                    <li>Search, course/department filtering, and pagination</li>
+                    <li>Automated tests for CRUD operations and validation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

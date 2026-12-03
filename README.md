@@ -12,7 +12,7 @@ A Django + PostgreSQL student/teacher management app deployed with:
 | --- | --- |
 | Code | https://github.com/23sc4178ms-sudo/MBGjanggo |
 | Database | Neon (connection string stored in Render as `DATABASE_URL`) |
-| Web app | Render Blueprint defined in [`render.yaml`](render.yaml) |
+| Web app | https://mbgjanggo.onrender.com |
 
 Deploy button:
 

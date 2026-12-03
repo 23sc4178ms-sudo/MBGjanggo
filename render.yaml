@@ -1,11 +1,6 @@
-databases:
-  - name: mbgjanggo-db
-    databaseName: student_information_system
-    user: mbgjanggo
-    plan: free
-    region: singapore
-    postgresMajorVersion: "17"
-
+# Render Blueprint for the Django Student Information System.
+# The database is hosted on Neon, so no Render database is provisioned here.
+# Set DATABASE_URL to the Neon connection string when creating the Blueprint.
 services:
   - type: web
     name: mbgjanggo
@@ -15,18 +10,20 @@ services:
     branch: main
     buildCommand: "bash build.sh"
     startCommand: "cd student_information_system && gunicorn student_information_system.wsgi:application --bind 0.0.0.0:$PORT"
-    healthCheckPath: /students/
+    healthCheckPath: /students/list/
     envVars:
+      # Neon PostgreSQL connection string, for example:
+      # postgresql://USER:PASSWORD@ep-xxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
       - key: DATABASE_URL
-        fromDatabase:
-          name: mbgjanggo-db
-          property: connectionString
+        sync: false
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
         value: "False"
       - key: PYTHON_VERSION
         value: "3.13.7"
+      # Optional first-deploy admin account. Leave blank to skip creation and
+      # create a superuser later from the Render shell.
       - key: DJANGO_SUPERUSER_USERNAME
         sync: false
       - key: DJANGO_SUPERUSER_EMAIL

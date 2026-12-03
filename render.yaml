@@ -6,7 +6,8 @@ services:
     name: mbgjanggo
     runtime: python
     plan: free
-    region: singapore
+    # Co-located with the Neon project (AWS us-east-2 / Ohio).
+    region: ohio
     branch: main
     buildCommand: "bash build.sh"
     startCommand: "cd student_information_system && gunicorn student_information_system.wsgi:application --bind 0.0.0.0:$PORT"
